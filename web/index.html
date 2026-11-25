@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Parking System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-icon">🅿️</div>
+        <div>
+          <h1>Smart Campus Parking</h1>
+          <p class="subtitle">Authoritative C-Powered Backend & Real-Time Management</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" onclick="downloadUserInputsExcel()" class="btn btn-secondary" title="Download user inputs spreadsheet in Excel format" style="display:inline-flex; align-items:center;">📊 Download Excel (.csv)</button>
+        <button id="operator-login-open" class="btn btn-secondary" type="button" onclick="toggleOperatorLogin()">Operator Login</button>
+        <button id="operator-logout-btn" class="btn btn-warning operator-only" type="button" onclick="operatorLogout()">Logout Operator</button>
+        <div id="connection-badge" class="badge badge-disconnected">
+          <span class="status-dot"></span>
+          <span id="connection-text">Connecting to C Backend...</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="operator-login-card" class="card operator-login-card" style="display:none;">
+      <div class="card-header"><div><h2>🔐 Operator Login</h2><p class="subtitle">Gate staff only. Student reservation and queue features do not require this login.</p></div></div>
+      <div class="card-body">
+        <form onsubmit="operatorLogin(event)" class="form-row">
+          <div class="form-group flex-1"><label for="operator-user">Username</label><input id="operator-user" required autocomplete="username" value="operator"></div>
+          <div class="form-group flex-1"><label for="operator-pass">Password</label><input id="operator-pass" type="password" required autocomplete="current-password"></div>
+          <button class="btn btn-primary" type="submit">Login</button>
+        </form><div id="operator-feedback" class="feedback-msg" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- Top Live Stats Summary -->
+    <section class="card stats-card">
+      <div class="grid grid-4" id="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Total Slots</span>
+          <span class="stat-value" id="stat-total">-</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Available</span>
+          <span class="stat-value text-success" id="stat-available">-</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Occupied</span>
+          <span class="stat-value text-danger" id="stat-occupied">-</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Emergency Reserved</span>
+          <span class="stat-value text-purple" id="stat-emergency">-</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Control Actions (Park & Exit) -->
+    <div class="grid grid-2 operator-only">
+      <!-- Park Vehicle (Entry) Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>🚗 Vehicle Entry (Park Vehicle)</h2>
+          <span class="badge badge-subtle">AVAILABLE → OCCUPIED</span>
+        </div>
+        <div class="card-body">
+          <form id="park-form" onsubmit="handleParkSubmit(event)">
+            <div class="form-group">
+              <label for="park-plate">Number Plate *</label>
+              <input type="text" id="park-plate" placeholder="e.g. KA01AB1234" required maxlength="10" autocomplete="off">
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="park-type">Vehicle Type *</label>
+                <select id="park-type">
+                  <option value="4W">4W</option>
+                  <option value="2W">2W</option>
+                  <option value="EMERGENCY">Emergency</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label for="park-zone">Preferred Zone</label>
+                <select id="park-zone">
+                  <option value="ZONE_A">Zone A</option>
+                  <option value="ZONE_B">Zone B</option>
+                  <option value="ZONE_C">Zone C</option>
+                  <option value="ZONE_D">Zone D</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" id="park-btn" class="btn btn-primary btn-block">Park Vehicle</button>
+          </form>
+          <div id="park-feedback" class="feedback-msg" style="display:none;"></div>
+        </div>
+      </section>
+
+      <!-- Exit Vehicle Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>🚙 Vehicle Exit (Release Slot)</h2>
+          <span class="badge badge-subtle">OCCUPIED → AVAILABLE</span>
+        </div>
+        <div class="card-body">
+          <form id="exit-form" onsubmit="handleExitSubmit(event)">
+            <div class="form-group">
+              <label for="exit-input">Number Plate * (or Slot ID)</label>
+              <input type="text" id="exit-input" placeholder="e.g. KA01AB1234 or 5" required maxlength="10" autocomplete="off">
+            </div>
+            <p class="form-hint">Or click the "Exit" button directly on any occupied slot card below.</p>
+            <button type="submit" id="exit-btn" class="btn btn-warning btn-block" style="margin-top: 14px;">Exit Vehicle</button>
+          </form>
+          <div id="exit-feedback" class="feedback-msg" style="display:none;"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Reservation & Check-In -->
+    <section class="card reservation-card">
+      <div class="card-header">
+        <div>
+          <h2>🅿️ Reserve a Parking Slot</h2>
+          <p class="subtitle">Reserve the nearest compatible slot for 10 minutes before you reach the parking area.</p>
+        </div>
+        <span class="badge badge-subtle">AVAILABLE → RESERVED → OCCUPIED</span>
+      </div>
+      <div class="card-body">
+        <form id="reserve-form" onsubmit="handleReserveSubmit(event)">
+          <div class="form-row">
+            <div class="form-group flex-1"><label for="reserve-plate">Number Plate *</label><input id="reserve-plate" type="text" maxlength="10" placeholder="e.g. UK07AB1234" required autocomplete="off"></div>
+            <div class="form-group flex-1"><label for="reserve-type">Vehicle Type *</label><select id="reserve-type"><option value="4W">4W</option><option value="2W">2W</option></select></div>
+            <div class="form-group flex-1"><label for="reserve-zone">Preferred Zone</label><select id="reserve-zone"><option value="ZONE_A">Zone A</option><option value="ZONE_B">Zone B</option><option value="ZONE_C">Zone C</option><option value="ZONE_D">Zone D</option></select></div>
+          </div>
+          <button id="reserve-btn" class="btn btn-primary" type="submit">Reserve Nearest Slot</button>
+        </form>
+        <div id="reserve-feedback" class="feedback-msg" style="display:none;"></div>
+        <div class="reservation-actions">
+          <div class="form-group flex-1"><label for="reservation-action-plate">Existing Reservation Plate</label><input id="reservation-action-plate" type="text" maxlength="10" placeholder="Enter reserved vehicle number" autocomplete="off"></div>
+          <button class="btn btn-primary operator-only" type="button" onclick="checkInReservation()">Operator Check In</button>
+          <button class="btn btn-secondary" type="button" onclick="cancelReservation()">Cancel Reservation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waiting Queue -->
+    <section class="card queue-card">
+      <div class="card-header">
+        <div><h2>⏳ Parking Waiting Queue</h2><p class="subtitle">Join only when no compatible slot is available. The backend automatically reserves a slot for the earliest compatible vehicle when capacity opens.</p></div>
+        <span id="queue-count-badge" class="badge badge-subtle">0 waiting</span>
+      </div>
+      <div class="card-body">
+        <form id="queue-form" onsubmit="handleQueueJoin(event)">
+          <div class="form-row">
+            <div class="form-group flex-1"><label for="queue-plate">Number Plate *</label><input id="queue-plate" type="text" maxlength="10" placeholder="e.g. UK07AB1234" required autocomplete="off"></div>
+            <div class="form-group flex-1"><label for="queue-type">Vehicle Type *</label><select id="queue-type"><option value="4W">4W</option><option value="2W">2W</option></select></div>
+            <div class="form-group flex-1"><label for="queue-zone">Preferred Zone</label><select id="queue-zone"><option value="ZONE_A">Zone A</option><option value="ZONE_B">Zone B</option><option value="ZONE_C">Zone C</option><option value="ZONE_D">Zone D</option></select></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Join Waiting Queue</button>
+        </form>
+        <div id="queue-feedback" class="feedback-msg" style="display:none;"></div>
+        <div class="reservation-actions">
+          <div class="form-group flex-1"><label for="queue-action-plate">Check / Leave Queue</label><input id="queue-action-plate" type="text" maxlength="10" placeholder="Enter vehicle number" autocomplete="off"></div>
+          <button class="btn btn-secondary" type="button" onclick="checkQueueStatus()">Check Position</button>
+          <button class="btn btn-warning" type="button" onclick="leaveQueue()">Leave Queue</button>
+        </div>
+        <div id="queue-list" class="queue-list operator-only"><div class="form-hint">No vehicles waiting.</div></div>
+      </div>
+    </section>
+
+    <section class="card operator-only" id="operator-dashboard-card">
+      <div class="card-header"><div><h2>🛡️ Operator Dashboard</h2><p class="subtitle">Gate operations and active vehicle overview.</p></div><button class="btn btn-secondary" type="button" onclick="fetchOperatorDashboard()">Refresh Operator View</button></div>
+      <div class="card-body"><div id="operator-summary" class="form-hint">Login to load operator data.</div><div id="operator-active" class="queue-list"></div><div id="operator-queue" class="queue-list"></div></div>
+    </section>
+
+    <!-- User Input Live Log & Excel Management Card -->
+    <section class="card" id="user-inputs-card">
+      <div class="card-header flex-wrap">
+        <div>
+          <h2>📊 User Activity & Excel Input Log</h2>
+          <p class="subtitle">Authoritative audit log of public student/user actions (excluding operator actions). Persisted in <code>database/user_inputs.csv</code>.</p>
+        </div>
+        <div class="controls-bar">
+          <button class="btn btn-primary" type="button" onclick="downloadUserInputsExcel()">📥 Download Excel (.csv)</button>
+          <button class="btn btn-warning" type="button" onclick="clearUserInputs()">🗑️ Clear All Previous Data</button>
+          <button class="btn btn-secondary" type="button" onclick="fetchUserInputs()">↻ Refresh Log</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="user-inputs-feedback" class="feedback-msg" style="display:none;"></div>
+        <div style="max-height: 250px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left;">
+            <thead>
+              <tr style="background: rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <th style="padding: 8px 10px;">Timestamp</th>
+                <th style="padding: 8px 10px;">Action</th>
+                <th style="padding: 8px 10px;">Number Plate</th>
+                <th style="padding: 8px 10px;">Vehicle Type</th>
+                <th style="padding: 8px 10px;">Zone</th>
+                <th style="padding: 8px 10px;">Status</th>
+                <th style="padding: 8px 10px;">Details</th>
+              </tr>
+            </thead>
+            <tbody id="user-inputs-tbody">
+              <tr><td colspan="7" style="padding: 12px; text-align: center; color: #888;">No user inputs recorded yet. Perform a reservation or queue action above to see data log here in real time.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parking Lot Real-Time Grid -->
+    <section class="card">
+      <div class="card-header flex-wrap">
+        <div>
+          <h2>Campus Parking Map & Live Slots</h2>
+          <p class="subtitle">Authoritative C Backend State (polled via <code>/api/slots</code>)</p>
+        </div>
+        <div class="controls-bar">
+          <div class="filter-group">
+            <label for="filter-zone">Zone:</label>
+            <select id="filter-zone" onchange="filterSlots()">
+              <option value="ALL">All Zones</option>
+              <option value="ZONE_A">Zone A</option>
+              <option value="ZONE_B">Zone B</option>
+              <option value="ZONE_C">Zone C</option>
+              <option value="ZONE_D">Zone D</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-state">State:</label>
+            <select id="filter-state" onchange="filterSlots()">
+              <option value="ALL">All States</option>
+              <option value="AVAILABLE">Available</option>
+              <option value="OCCUPIED">Occupied</option>
+              <option value="RESERVED">Reserved</option>
+              <option value="EMERGENCY_RESERVED">Emergency</option>
+              <option value="OUT_OF_SERVICE">Out of Service</option>
+            </select>
+          </div>
+          <button id="btn-refresh-dashboard" class="btn btn-secondary" onclick="refreshDashboard()">↻ Refresh Dashboard</button>
+        </div>
+      </div>
+
+      <!-- State Legend -->
+      <div class="legend-bar">
+        <span class="legend-item"><span class="legend-dot dot-available"></span> AVAILABLE</span>
+        <span class="legend-item"><span class="legend-dot dot-occupied"></span> OCCUPIED</span>
+        <span class="legend-item"><span class="legend-dot dot-reserved"></span> RESERVED</span>
+        <span class="legend-item"><span class="legend-dot dot-emergency"></span> EMERGENCY_RESERVED</span>
+        <span class="legend-item"><span class="legend-dot dot-oos"></span> OUT_OF_SERVICE</span>
+      </div>
+
+      <!-- Slot Cards Grid -->
+      <div class="card-body">
+        <div id="slots-container" class="slots-grid">
+          <div class="loading-spinner">Loading slots from C backend...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Smart Campus Parking System &bull; Authoritative C Backend &bull; Hackathon Project</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

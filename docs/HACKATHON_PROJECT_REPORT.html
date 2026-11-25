@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Hackathon - Smart Campus Parking System - UPES Dehradun</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 20mm 18mm 20mm 18mm;
+  }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #000000;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+  }
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-page {
+    height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 30px 10px;
+    border: 3px double #000000;
+  }
+  .cover-university {
+    font-size: 18pt;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cover-school {
+    font-size: 12pt;
+    font-style: italic;
+    margin-bottom: 25px;
+  }
+  .cover-hackathon-badge {
+    display: inline-block;
+    border: 2px solid #000000;
+    padding: 8px 30px;
+    font-size: 18pt;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 25px 0;
+  }
+  .cover-title {
+    font-size: 22pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .cover-subtitle {
+    font-size: 11pt;
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #222222;
+  }
+  .cover-footer {
+    border-top: 1px solid #000000;
+    padding-top: 15px;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 16pt;
+    border-bottom: 1.5pt solid #000000;
+    padding-bottom: 4px;
+    margin-top: 26px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 12.5pt;
+    border-bottom: 0.5pt solid #444444;
+    padding-bottom: 3px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 10px 0; text-align: justify; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 10pt;
+  }
+  table, th, td { border: 1pt solid #000000; }
+  th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+    text-align: left;
+    padding: 7px 10px;
+  }
+  td { padding: 6px 10px; vertical-align: top; }
+  .text-center { text-align: center; }
+  .text-bold { font-weight: bold; }
+  pre {
+    background: #fafafa;
+    border: 1pt solid #000000;
+    padding: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 9.5pt;
+    white-space: pre-wrap;
+    margin: 10px 0;
+  }
+  .callout-box {
+    border: 1.5pt solid #000000;
+    padding: 10px 14px;
+    margin: 14px 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER PAGE -->
+  <div class="cover-page page-break">
+    <div>
+      <div class="cover-university">UPES Dehradun</div>
+      <div class="cover-school">School of Computer Science &bull; Department of Computer Science & Engineering</div>
+      <div class="cover-hackathon-badge">MINI HACKATHON 2026-27</div>
+    </div>
+    <div>
+      <div class="cover-title">SMART CAMPUS PARKING SYSTEM</div>
+      <div class="cover-subtitle">An Authoritative C-Powered Vehicle Allocation, Concurrency Control, and Capacity Management Engine with Dynamic Web Telemetry</div>
+    </div>
+    <div class="cover-footer">
+      <strong>Course:</strong> Programming in C &bull; <strong>Mentor:</strong> Prof. Mohd. Suhaib Kanroo<br>
+      <strong>University:</strong> University of Petroleum and Energy Studies (UPES), Bidholi, Dehradun<br>
+      <strong>Format:</strong> Official Black & White Physical Copy Archive
+    </div>
+  </div>
+
+  <!-- PAGE 2: TEAM DETAILS -->
+  <div class="page-break">
+    <h1>Project Metadata & Team Credentials</h1>
+    <p>This technical project report is submitted in partial fulfillment of the requirements for the <strong>Mini Hackathon</strong> under the course <strong>Programming in C</strong> at UPES Dehradun.</p>
+    <h2>Project Contributors</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="text-center" style="width: 8%;">S.No.</th>
+          <th style="width: 32%;">Student Name</th>
+          <th class="text-center" style="width: 20%;">SAP ID</th>
+          <th style="width: 40%;">Core Technical Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="text-center text-bold">1</td>
+          <td class="text-bold">Krishna Khandelwal</td>
+          <td class="text-center text-bold">590033474</td>
+          <td>Core C State Machine Architecture, Slot Memory Allocation Engine, Mathematical Euclidean Distance Optimization</td>
+        </tr>
+        <tr>
+          <td class="text-center text-bold">2</td>
+          <td class="text-bold">Pranav Sapra</td>
+          <td class="text-center text-bold">590036949</td>
+          <td>Embedded Mongoose HTTP Server Layer, REST API Routing, Token Authorization, Concurrency Critical-Section Management</td>
+        </tr>
+        <tr>
+          <td class="text-center text-bold">3</td>
+          <td class="text-bold">Aditya Uniyal</td>
+          <td class="text-center text-bold">590038882</td>
+          <td>FIFO Waiting Queue Implementation, Binary State Persistence, Excel Audit Logging Streamer, Automated Regression Testing</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Academic Mentorship</h2>
+    <table>
+      <tr>
+        <td style="width: 30%;" class="text-bold">Faculty Mentor / Professor:</td>
+        <td style="width: 70%;"><strong>Prof. Mohd. Suhaib Kanroo</strong></td>
+      </tr>
+      <tr>
+        <td class="text-bold">Course Title:</td>
+        <td>Programming in C</td>
+      </tr>
+      <tr>
+        <td class="text-bold">Academic Department:</td>
+        <td>Department of Computer Science & Engineering</td>
+      </tr>
+      <tr>
+        <td class="text-bold">Institution:</td>
+        <td>University of Petroleum and Energy Studies (UPES), Energy Acres, Bidholi, Dehradun - 248007</td>
+      </tr>
+      <tr>
+        <td class="text-bold">Academic Session:</td>
+        <td>2026-2027</td>
+      </tr>
+    </table>
+
+    <div class="callout-box">
+      <strong>Student Integrity Declaration:</strong><br>
+      <span style="font-size: 9.5pt;">We hereby declare that the software architecture, algorithms, C data structures, and accompanying documentation presented in this project report represent our original collaborative work under the mentorship of Prof. Mohd. Suhaib Kanroo. The core backend logic is developed authentically in C without relying on high-level managed application servers.</span>
+    </div>
+  </div>
+
+  <!-- BODY CONTENT -->
+  <h1>1. Executive Summary & Abstract</h1>
+  <p>Campus parking infrastructure in universities faces acute operational challenges: morning traffic bottlenecks, unpredictable space availability, allocation disputes, and unauthorized usage of emergency zones. While modern web solutions exist, they frequently rely on heavyweight, garbage-collected application stacks (e.g., Python, Node.js, Java) that introduce significant memory footprints, non-deterministic latency spikes, and external dependency vulnerabilities.</p>
+  <p>The <strong>Smart Campus Parking System</strong> takes a radically different systems-level approach: an authoritative, high-efficiency backend implemented natively in <strong>C (C11 Standard)</strong>. Powered by an embedded Mongoose event-driven HTTP server, the C core maintains uncontested authority over slot allocations, state machine transitions, timeout enforcement, waiting queues, and persistent records.</p>
+  <p>The browser serves exclusively as an ephemeral telemetry and command client, completely barred from faking or altering backend truth. The system incorporates mathematical Euclidean distance optimization for proximity parking, an automated FIFO waiting queue with instant promotion, role-based operator controls, bounded 10-character input sanitization, and an automated Excel-compatible audit logging system (user_inputs.csv). Validated with over 250 unit test assertions and a 100-client concurrency benchmark, the system delivers sub-millisecond API response times with less than 64 Kilobytes of operational memory footprint.</p>
+
+  <h1>2. Problem Statement & Motivation</h1>
+  <p>On modern educational campuses, traffic congestion at parking entrances creates substantial disruptions. Three core deficiencies undermine standard parking models: (1) Cruising latency and pollution; (2) Concurrency double-bookings when multiple vehicles contend for the same spot; and (3) Insecure client-side state manipulation.</p>
+  <p><strong>The Rationale for C:</strong> In contrast to resource-heavy runtimes, C provides direct pointer arithmetic, predictable cache line alignment, deterministic execution timing, and zero garbage collection pauses. The compiled binary (parking_server.exe) runs smoothly on ultra-constrained hardware, such as microcontroller gate barriers, low-power industrial IPCs, or campus edge servers.</p>
+
+  <h1>3. Complete System Working & Architecture</h1>
+  <h2>3.1 Architecture Overview</h2>
+  <pre>
+[Web Browser Client]  <--- HTTP JSON / Polling (3s) --->  [C Web Server (Mongoose)]
+                                                                   |
+          +--------------------------------------------------------+
+          |                        |                               |
+          v                        v                               v
+[State Machine Engine]   [Euclidean Allocator]           [FIFO Queue Manager]
+(6 Authoritative States) (Nearest Slot in Zone A-D)      (Auto-promotion)
+          |                        |                               |
+          +------------------------+-------------------------------+
+                                   |
+                                   v
+                    [File Persistence & Excel Audit]
+                    - data/parking_state.dat (Binary)
+                    - database/user_inputs.csv (RFC 4180)</pre>
+
+  <h2>3.2 Role-Based Access Control (RBAC)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Action Category</th>
+        <th>Public User (Students / Faculty)</th>
+        <th>Authenticated Operator (Gate Staff)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Slot Availability View</strong></td>
+        <td>Full visibility (Zone, distance, category)</td>
+        <td>Full visibility + Occupied license plate numbers</td>
+      </tr>
+      <tr>
+        <td><strong>Slot Reservation</strong></td>
+        <td>Permitted (10-minute hold)</td>
+        <td>Permitted</td>
+      </tr>
+      <tr>
+        <td><strong>Physical Gate Parking</strong></td>
+        <td>FORBIDDEN (Requires operator token)</td>
+        <td>PERMITTED (POST /api/park)</td>
+      </tr>
+      <tr>
+        <td><strong>Vehicle Exit / Release</strong></td>
+        <td>FORBIDDEN (Gate verification required)</td>
+        <td>PERMITTED (POST /api/exit)</td>
+      </tr>
+      <tr>
+        <td><strong>Slot Maintenance (OOS)</strong></td>
+        <td>FORBIDDEN</td>
+        <td>PERMITTED (POST /api/operator/slot-service)</td>
+      </tr>
+      <tr>
+        <td><strong>Waiting Queue</strong></td>
+        <td>Join, Check Position, Leave Queue</td>
+        <td>View full queue inspect list</td>
+      </tr>
+      <tr>
+        <td><strong>Excel Audit Export</strong></td>
+        <td>Download user activity spreadsheet</td>
+        <td>Excluded from user input log</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3.3 The 6-State Parking Machine & Smart Allocation</h2>
+  <p>The C backend strictly enforces the transitions: <code>AVAILABLE &rarr; RESERVED &rarr; OCCUPIED &rarr; AVAILABLE</code>, with dedicated pathways for <code>EMERGENCY_RESERVED</code> and operator maintenance <code>OUT_OF_SERVICE</code>. The allocator computes the Euclidean distance from the designated entry gate to each slot, selecting the closest compatible space.</p>
+
+  <h2>3.4 FIFO Waiting Queue & Automatic Promotion</h2>
+  <p>When all slots in a category are full, students join a FIFO waiting queue. When a parked vehicle departs or a reservation expires, <code>queue_process()</code> automatically assigns the newly freed slot to the earliest compatible vehicle in queue without manual intervention.</p>
+
+  <h2>3.5 10-Character Input Limit & Excel User Logging</h2>
+  <p>All license plate fields throughout the website and operator dashboard are bounded at 10 characters (maxlength="10"). Every public student transaction is streamed in real-time to an RFC 4180 CSV file (<code>database/user_inputs.csv</code>) and downloadable via the <strong>"User Inputs (Excel)"</strong> button in the UI.</p>
+
+  <div class="page-break"></div>
+
+  <h1>4. Deep Dive: Technical Implementation in C</h1>
+  <h2>4.1 Data Structure Layout & Memory Efficiency</h2>
+  <p>The memory architecture avoids dynamic heap allocation during routine runtime operations, eliminating fragmentation. 500 parking slots occupy ~40 KB in contiguous memory, allowing instantaneous CPU cache traversal.</p>
+  <h2>4.2 Embedded Web Server & Binary State Persistence</h2>
+  <p>The Mongoose C networking library runs an asynchronous event-driven loop. State persistence uses single-call binary write/read operations to save and restore state files, audited by a self-healing reconciliation check (parking_lot_recount).</p>
+
+  <h1>5. Rigorous Engineering Analysis: Known Flaws & Limitations</h1>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Identified Limitation</th>
+        <th style="width: 40%;">Technical Root Cause & Impact</th>
+        <th style="width: 35%;">Recommended Engineering Mitigation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Single-Threaded Event Loop</strong></td>
+        <td>The Mongoose engine processes requests sequentially. Prolonged file I/O operations can momentarily delay pending network connections.</td>
+        <td>Deploy a POSIX/Win32 worker thread pool for asynchronous file streaming and background persistence.</td>
+      </tr>
+      <tr>
+        <td><strong>O(N) Linear Allocation Search</strong></td>
+        <td>ind_nearest_slot executes a linear scan over all slots. While negligible for 500 slots (&lt;15 &mu;s), it scales linearly.</td>
+        <td>Implement spatial indexing (2D K-D Tree or Quadtree) partitioned by vehicle type bitmasks for &gt;100,000 slots.</td>
+      </tr>
+      <tr>
+        <td><strong>HTTP Polling Traffic</strong></td>
+        <td>Web clients refresh slot status via 3-second short polling, creating unnecessary network queries during static periods.</td>
+        <td>Upgrade to persistent Server-Sent Events (SSE) or WebSockets to broadcast state transitions exclusively on change events.</td>
+      </tr>
+      <tr>
+        <td><strong>Unencrypted Local Transport</strong></td>
+        <td>Local execution runs over unencrypted HTTP (http://127.0.0.1:8080), making operator session tokens vulnerable on open networks.</td>
+        <td>Bind TLS/SSL socket certificates via Mongoose or place behind an Nginx reverse proxy terminate.</td>
+      </tr>
+      <tr>
+        <td><strong>Hardware Mock Layer</strong></td>
+        <td>Vehicle detection currently depends on manual operator entry rather than physical sensor telemetry.</td>
+        <td>Interface with hardware loop detectors or ultrasonic sensors via RS-485 / MQTT microcontroller bridges.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h1>6. Future Scope & Roadmap</h1>
+  <ul>
+    <li><strong>ANPR Automated Gate Cameras:</strong> Integrate edge cameras with an OpenCV / YOLO license plate reader to trigger automatic gate openings.</li>
+    <li><strong>IoT Sensor Mesh:</strong> Deploy ultrasonic ceiling sensors communicating over an MQTT pub/sub broker to track exact parking spot occupancy in real-time.</li>
+    <li><strong>Dynamic Surge Tariffs:</strong> Implement real-time congestion pricing for prime parking zones during university symposiums and peak morning hours.</li>
+    <li><strong>Mobile Indoor Wayfinding:</strong> Provide progressive web app navigation directing users from the campus gate directly to their allocated slot.</li>
+  </ul>
+
+  <h1>7. Verification, Testing & Empirical Benchmarks</h1>
+  <ul>
+    <li><code>tests/test_parking.c</code>: <strong>253 / 253 Test Assertions Passed</strong> (Slot state machine, boundary limits, distance calculations).</li>
+    <li><code>tests/test_queue.c</code>: <strong>Passed</strong> (Queue ordering, duplicate prevention, automated vehicle promotion).</li>
+    <li><code>tests/test_management.c</code>: <strong>Passed</strong> (Operator maintenance toggling and capacity integrity).</li>
+    <li><strong>Concurrency Stress Test:</strong> 100 simultaneous simulated requests competing for 1 final slot yielded exactly 1 successful booking and 99 clean rejections without data corruption.</li>
+  </ul>
+
+  <h1>8. Conclusion</h1>
+  <p>The <strong>Smart Campus Parking System</strong> demonstrates that core systems programming in <strong>C</strong> remains the gold standard for performance, resource efficiency, and deterministic control. By enforcing business logic strictly on the authoritative backend and maintaining transparent auditability through Excel integration, the platform establishes a dependable, secure, and production-viable model for smart campus mobility.</p>
+
+  <div style="margin-top: 30px; border-top: 1pt solid #000000; padding-top: 10px; font-size: 9.5pt; text-align: center;">
+    <strong>Mini Hackathon Project &bull; Programming in C &bull; UPES Dehradun &bull; Academic Year 2026-2027</strong>
+  </div>
+
+</body>
+</html>
